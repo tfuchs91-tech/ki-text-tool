@@ -1,6 +1,0 @@
-{
-  "build": "pip install -r requirements.txt",
-  "deploy": {
-    "startCommand": "gunicorn micro_saas_app:app"
-  }
-}
