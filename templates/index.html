@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KI-Text-Tool | Zusammenfassen & Umwandeln</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e4e4e7;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #a1a1aa;
+            font-size: 1.1rem;
+        }
+        
+        .tool-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a1a1aa;
+            font-size: 0.9rem;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e4e4e7;
+            font-size: 1rem;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e4e4e7;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+        
+        .result-section.visible {
+            display: block;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-title {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .copy-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: transparent;
+            color: #a1a1aa;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        
+        .result-text {
+            color: #e4e4e7;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        
+        .usage-info {
+            text-align: center;
+            color: #71717a;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            color: #667eea;
+            font-size: 0.75rem;
+            margin-left: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #52525b;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tool-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KI-Text-Tool <span class="badge">BETA</span></h1>
+            <p class="tagline">Texte zusammenfassen, umwandeln und optimieren – in Sekunden</p>
+        </header>
+        
+        <div class="tool-card">
+            <div class="form-group">
+                <label for="text-input">Dein Text</label>
+                <textarea 
+                    id="text-input" 
+                    placeholder="Füge hier deinen Text ein..."
+                ></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="operation">Was soll gemacht werden?</label>
+                <select id="operation">
+                    <option value="summarize">Zusammenfassen (kürzer)</option>
+                    <option value="tone">Tonalität ändern (formeller)</option>
+                    <option value="length">Länge erhöhen (ausführlicher)</option>
+                </select>
+            </div>
+            
+            <button class="btn" id="process-btn" onclick="processText()">
+                ✨ Verarbeiten
+            </button>
+            
+            <div class="result-section" id="result-section">
+                <div class="result-header">
+                    <span class="result-title">Ergebnis</span>
+                    <button class="copy-btn" onclick="copyResult()">📋 Kopieren</button>
+                </div>
+                <div class="result-text" id="result-text"></div>
+            </div>
+            
+            <div class="usage-info" id="usage-info">
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 KI-Text-Tool | Beta-Version</p>
+            <p style="margin-top: 10px; font-size: 0.75rem;">
+                Fallback-Modus: Kostenlose Textverarbeitung.
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        async function processText() {
+            const textInput = document.getElementById('text-input');
+            const operation = document.getElementById('operation');
+            const btn = document.getElementById('process-btn');
+            const resultSection = document.getElementById('result-section');
+            const resultText = document.getElementById('result-text');
+            
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert('Bitte füge zuerst einen Text ein.');
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Verarbeite...';
+            
+            try {
+                const response = await fetch('/api/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        operation: operation.value
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+                
+                resultText.textContent = data.result;
+                resultSection.classList.add('visible');
+                
+                // Update usage info
+                const remaining = data.remaining;
+                document.getElementById('usage-info').textContent = 
+                    `Noch ${remaining} Verarbeitungen heute verfügbar`;
+                
+            } catch (error) {
+                alert('Fehler bei der Verarbeitung: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✨ Verarbeiten';
+            }
+        }
+        
+        function copyResult() {
+            const resultText = document.getElementById('result-text');
+            navigator.clipboard.writeText(resultText.textContent).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Kopiert!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+        
+        // Enter-Taste für Verarbeitung
+        document.getElementById('text-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                processText();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+KI-Text-Tool MVP
+Flask-App mit Fallback-Modus (kostenlos), Stripe-Vorbereitung
+
+6 Dateien:
+- micro_saas_app.py (Hauptapp)
+- stripe_integration.py
+- requirements.txt
+- Procfile
+- railway.json
+- templates/index.html
